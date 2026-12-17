@@ -24,7 +24,7 @@ function isirCiz(l){const v=[...l].sort((a,b)=>a-b),par=[];for(const i of v){con
 
 /* ---------- balon ---------- */
 const balon=yap(kat.balon,`<g class="ic"><path class="b" fill="#fff" stroke="${SI}" stroke-width="4" stroke-linejoin="round"/><text class="balon" text-anchor="middle" dy=".34em"></text></g>`);let balT=0,balY=0;
-function de(s,t=2.6){const y=q(balon,'text');y.textContent=s;q(balon,'.ic').style.display='';const w=Math.max(60,y.getComputedTextLength()/2+26),h=31;q(balon,'.b').setAttribute('d',`M${-w+24} ${-h}H${w-24}A24 24 0 0 1 ${w} ${-h+24}V${h-24}A24 24 0 0 1 ${w-24} ${h}H${w-34}L${w+32} ${h+33}L${w-78} ${h}H${-w+24}A24 24 0 0 1 ${-w} ${h-24}V${-h+24}A24 24 0 0 1 ${-w+24} ${-h}Z`);balon.w=w;balT=t;balY=0}
+function de(s,t=2.6){const y=q(balon,'text');y.textContent=s;q(balon,'.ic').style.display='';koy(balon,{transform:'scale(1)'});const w=Math.max(60,y.getComputedTextLength()/2+26),h=31;q(balon,'.b').setAttribute('d',`M${-w+24} ${-h}H${w-24}A24 24 0 0 1 ${w} ${-h+24}V${h-24}A24 24 0 0 1 ${w-24} ${h}H${w-34}L${w+32} ${h+33}L${w-78} ${h}H${-w+24}A24 24 0 0 1 ${-w} ${h-24}V${-h+24}A24 24 0 0 1 ${-w+24} ${-h}Z`);balon.w=w;balT=t;balY=0}
 
 /* ---------- martilar ---------- */
 // her karede goz ayni yere gelsin: kaydirma (x,y)
@@ -83,7 +83,7 @@ function ciz(){const z=zaman,n=v=>v.toFixed(2);
  // vapur, dalgalar, balon, kirinti
  koy(vapur,{transform:`translate(${n(vx)} ${n(yU+(13+Math.sin(z*1.1)*1.6)*u)}) rotate(${n(Math.sin(z*.9)*.5)}) scale(${(u*(dar?.82:.92)).toFixed(4)})`});for(let i=0;i<3;i++){const t=(z*.2+i/3)%1;koy(q(vapur,'.d'+i),{cx:n(-6+t*95),cy:n(-124-t*40),r:n(4+t*11),opacity:t>.86?n((1-t)/.14):1})}
  kat.deniz.querySelectorAll('.dl').forEach((e,i)=>e.setAttribute('transform',`translate(${n(Math.sin(z*.6+i*1.7)*9*u)} ${n(Math.sin(z*1.2+i)*1.5*u)})`));
- const g=q(balon,'.ic');if(balT>0){balY=Math.min(1,balY+.09);const b=balY,es=balT<.14?balT/.14:1+Math.sin(b*Math.PI)*.10-(1-b);const k=Math.max(u,.50)*(dar?1.02:1),w=(balon.w||100)*k,[bx,byy]=ar(448,350);const X0=kis(bx-w,w+10,W-w-10),Y0=byy;g.style.display='';const alt=elde&&Math.abs(hx-X0)<w+90*u&&Math.abs(hy-Y0)<125*u;if(alt!==balon.alt){balon.alt=alt;alt?svg.insertBefore(kat.balon,kat.kol):svg.appendChild(kat.balon)}koy(balon,{transform:`translate(${n(X0)} ${n(Y0)}) scale(${(k*es).toFixed(4)})`})}else g.style.display='none';
+ const g=q(balon,'.ic');if(balT>0){balY=Math.min(1,balY+.09);const b=balY,es=balT<.14?balT/.14:1+Math.sin(b*Math.PI)*.10-(1-b);const k=Math.max(u,.50)*(dar?1.02:1),w=(balon.w||100)*k,[bx,byy]=ar(448,350);const X0=kis(bx-w,w+10,W-w-10),Y0=byy;g.style.display='';const alt=elde&&Math.abs(hx-X0)<w+82*u&&Math.abs(hy-Y0)<125*u;if(alt!==balon.alt){balon.alt=alt;alt?svg.insertBefore(kat.balon,kat.kol):svg.appendChild(kat.balon)}koy(balon,{transform:`translate(${n(X0)} ${n(Y0)}) scale(${(k*es).toFixed(4)})`})}else g.style.display='none';
  for(const k of kirinti)k.e.setAttribute('transform',`translate(${n(k.x)} ${n(k.y)}) scale(${n(u)})`)}
 
 /* ---------- el ---------- */
